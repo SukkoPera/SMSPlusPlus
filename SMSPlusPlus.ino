@@ -1,7 +1,7 @@
 /*******************************************************************************
  * This file is part of SMS++.                                                 *
  *                                                                             *
- * Copyright (C) 2016 by SukkoPera <software@sukkology.net>                    *
+ * Copyright (C) 2016-2026 by SukkoPera <software@sukkology.net>               *
  *                                                                             *
  * SMS++ is free software: you can redistribute it and/or modify               *
  * it under the terms of the GNU General Public License as published by        *
@@ -672,7 +672,12 @@ void handle_pause_button () {
 			if (hold_cycles == 0) {
 				debugln (F("Pause button pushed for a short time"));
 #ifdef RESET_ON_PAUSE
-				reset_console ();
+				if (padType == PAD_SMS) {
+					// When using a SMS controller, the pause button shall still pause, as there's no other way to do it
+					pause_console ():
+				} else {
+					reset_console ();
+				}
 #else
 				pause_console ();
 #endif
